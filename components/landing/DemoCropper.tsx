@@ -82,20 +82,20 @@ function Tile({
       type="button"
       onClick={onSelect}
       aria-pressed={selected}
-      className={`flex flex-col rounded-xl border p-3 text-left transition-colors ${focusRing} ${
+      className={`flex min-w-0 flex-col rounded-xl border p-3 text-left transition-colors duration-150 motion-reduce:transition-none ${focusRing} ${
         selected ? "border-accent bg-accent-50/60 ring-1 ring-accent" : "border-line bg-surface hover:border-ink/25"
       }`}
     >
-      <div className="flex h-36.5 items-center justify-center rounded-lg bg-canvas">
+      <div className="flex h-36.5 w-full shrink-0 items-center justify-center overflow-hidden rounded-lg bg-canvas">
         <canvas ref={ref} width={W * 2} height={H * 2} style={{ width: W }} className="h-auto max-w-full rounded-md" />
       </div>
-      <div className="mt-3 flex items-start justify-between gap-2">
-        <p className="text-sm font-medium">{f.name}</p>
-        {selected && (
-          <span className="shrink-0 rounded-md bg-accent px-1.5 py-0.5 text-xs font-medium text-white">Selected</span>
-        )}
+      <div className="mt-3 w-full min-w-0">
+        <p className="min-h-10 text-sm font-medium leading-5">{f.name}</p>
+        <p className="mt-0.5 whitespace-nowrap text-xs text-muted tabular-nums">{f.ratio} · {f.w}×{f.h}</p>
+        <span aria-hidden="true" className={`mt-2 inline-flex h-5 items-center rounded-md bg-accent px-1.5 text-xs font-medium text-white transition-opacity duration-150 motion-reduce:transition-none ${selected ? "opacity-100" : "opacity-0"}`}>
+          Selected
+        </span>
       </div>
-      <p className="mt-0.5 text-xs text-muted tabular-nums">{f.ratio} · {f.w}×{f.h}</p>
     </button>
   );
 }
@@ -210,7 +210,7 @@ export default function DemoCropper() {
         <Stat label="Uploaded" value="0" unit="B" pill="Local only" />
       </div>
 
-      <div className="mt-4 grid gap-4 md:grid-cols-[260px_1fr]">
+      <div className="mt-4 grid gap-4 md:grid-cols-[260px_minmax(0,1fr)]">
         <div className="rounded-xl border border-line p-4">
           <p className="text-sm font-medium">Your photo</p>
           <p className="mt-0.5 text-xs text-muted">Click what should stay in frame</p>
@@ -229,7 +229,7 @@ export default function DemoCropper() {
             <p className="text-sm font-medium">Sizes</p>
             <p className="text-xs text-muted">Pick one to export</p>
           </div>
-          <div className="mt-3 grid grid-cols-2 gap-3 lg:grid-cols-3">
+          <div className="mt-3 grid auto-rows-fr grid-cols-2 gap-3 lg:grid-cols-3">
             {FORMATS.map((f) => (
               <Tile
                 key={f.name}
@@ -245,10 +245,10 @@ export default function DemoCropper() {
       </div>
 
       {/* The selected size, its details and the action all point at the same thing */}
-      <div className="mt-4 flex flex-col gap-3 rounded-xl border border-line bg-canvas p-3 sm:flex-row sm:items-center sm:justify-between sm:px-4">
-        <div>
-          <p className="text-sm font-medium">
-            {selected.name} <span className="font-normal text-muted tabular-nums">· {selected.ratio} · {selected.w}×{selected.h}</span>
+      <div className="mt-4 flex flex-col gap-3 rounded-xl border border-line bg-canvas p-3 lg:flex-row lg:items-center lg:justify-between sm:px-4">
+        <div className="min-w-0 flex-1">
+          <p className="min-h-10 text-sm font-medium leading-5 sm:min-h-10 xl:min-h-5">
+            <span className="block sm:inline">{selected.name}</span> <span className="whitespace-nowrap font-normal text-muted tabular-nums">· {selected.ratio} · {selected.w}×{selected.h}</span>
           </p>
           <p className="mt-0.5 text-xs text-muted">
             This preview uses a simple crop. Signed-in exports use automatic subject detection.

@@ -1,3 +1,7 @@
+"use client";
+
+import { useState } from "react";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { ChevronIcon } from "./icons";
 import { card, focusRing, sectionTitle } from "./ui";
 
@@ -11,21 +15,28 @@ const faqs = [
 ];
 
 export default function Faq() {
+  const [open, setOpen] = useState<number[]>([]);
+  const reduced = useReducedMotion();
   return (
-    <section id="faq" className="px-6 py-20">
+    <section id="faq" className="scroll-mt-20 px-6 py-20">
       <h2 className={`text-center ${sectionTitle}`}>Questions</h2>
       <div className={`${card} mx-auto mt-10 max-w-3xl divide-y divide-line overflow-hidden`}>
-        {faqs.map((f) => (
-          <details key={f.q} className="group">
-            <summary
-              className={`flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-sm font-medium hover:bg-canvas/60 [&::-webkit-details-marker]:hidden ${focusRing}`}
-            >
-              {f.q}
-              <ChevronIcon className="h-4 w-4 shrink-0 text-muted transition-transform group-open:rotate-180" />
-            </summary>
-            <p className="px-5 pb-4 text-sm text-ink-2">{f.a}</p>
-          </details>
-        ))}
+        {faqs.map((f, i) => {
+          const expanded = open.includes(i);
+          return (
+            <div key={f.q}>
+              <h3><button type="button" id={`faq-trigger-${i}`} aria-expanded={expanded} aria-controls={`faq-panel-${i}`} onClick={() => setOpen(previous => expanded ? previous.filter(n => n !== i) : [...previous, i])} className={`flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left text-sm font-medium hover:bg-canvas/60 ${focusRing}`}>
+                {f.q}
+                <motion.span animate={{ rotate: expanded ? 180 : 0 }} transition={{ duration: reduced ? 0 : 0.25 }}><ChevronIcon className="h-4 w-4 shrink-0 text-muted" /></motion.span>
+              </button></h3>
+              <div id={`faq-panel-${i}`} aria-labelledby={`faq-trigger-${i}`} aria-hidden={!expanded}>
+                <AnimatePresence initial={false}>
+                  {expanded && <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: reduced ? 0 : 0.3, ease: [0.22, 1, 0.36, 1] }} className="overflow-hidden"><p className="px-5 pb-4 text-sm text-ink-2">{f.a}</p></motion.div>}
+                </AnimatePresence>
+              </div>
+            </div>
+          );
+        })}
       </div>
     </section>
   );

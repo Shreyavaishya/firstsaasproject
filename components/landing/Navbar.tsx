@@ -27,7 +27,13 @@ export default function Navbar() {
         </Link>
 
         <nav className="hidden gap-8 text-sm text-ink-2 md:flex">
-          <a href="#try" className={navLink}>Try it</a>
+          <a href="#try" onClick={(event) => {
+            const target = document.getElementById("try");
+            if (!target) return;
+            event.preventDefault();
+            target.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start" });
+            window.history.replaceState(null, "", "#try");
+          }} className={navLink}>Try it</a>
           <a href="#how-it-works" className={navLink}>How it works</a>
           <a href="#pricing" className={navLink}>Pricing</a>
           <a href="#faq" className={navLink}>FAQ</a>

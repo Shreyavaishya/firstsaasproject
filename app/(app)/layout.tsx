@@ -2,6 +2,7 @@
 import React, { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { useClerk, useUser } from "@clerk/nextjs"
 import dynamic from 'next/dynamic'
 import { Image as ImageIcon, Upload, Home } from 'lucide-react'
 
@@ -23,6 +24,8 @@ export default function AppLayout({
   children: React.ReactNode
 }) {
   const pathname = usePathname()
+  const { openUserProfile } = useClerk()
+  const { user, isLoaded } = useUser()
 
   const [theme, setTheme] = useState("pixora")
 
@@ -99,13 +102,13 @@ export default function AppLayout({
         </div>
 
         {/* Account footer */}
-        <div className="flex items-center justify-between rounded-xl border border-base-300 bg-base-100 p-3">
+        <button type="button" disabled={!isLoaded || !user} onClick={() => openUserProfile()} aria-label="Open account settings" className="flex w-full items-center justify-between rounded-xl border border-base-300 bg-base-100 p-3 text-left transition-colors hover:bg-base-200 focus-visible:outline-2 focus-visible:outline-primary disabled:opacity-60">
           <div className="flex flex-col">
             <span className="text-xs text-base-content/60">Workspace</span>
             <span className="text-sm font-medium">Creator Panel</span>
           </div>
-          <ClientUserButton />
-        </div>
+          <span aria-hidden className="flex h-8 w-8 items-center justify-center rounded-full bg-base-200 text-sm font-semibold">{user?.firstName?.[0] || "P"}</span>
+        </button>
       </aside>
 
       {/* Main pane */}

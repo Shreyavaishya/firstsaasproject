@@ -35,7 +35,7 @@ export default function HowItWorks() {
     <h2 className={`text-center ${sectionTitle}`}>How it works</h2>
     <div className={`${card} mx-auto mt-12 grid max-w-5xl divide-y divide-line overflow-hidden md:grid-cols-3 md:divide-x md:divide-y-0`}>
       {steps.map(s => <div key={s.n} className="flex min-w-0 flex-col p-6">
-        <span className="flex h-6 w-6 items-center justify-center rounded-md bg-accent-50 text-xs font-semibold text-accent-strong tabular-nums">{s.n}</span>
+        <span className="flex h-6 w-6 items-center justify-center rounded-md bg-brand-soft text-xs font-semibold text-brand-strong tabular-nums">{s.n}</span>
         <h3 className="mt-4 text-base font-semibold tracking-tight">{s.title}</h3>
         <p className="mt-1.5 text-sm text-ink-2">{s.text}</p>
         <div aria-hidden="true" className="mt-auto pt-6">{s.visual}</div>
@@ -43,4 +43,5 @@ export default function HowItWorks() {
     </div>
   </section>;
 }
+
 

@@ -106,6 +106,13 @@
       "skillPath": "skills/mobile-native/SKILL.md",
       "computedHash": "2f55a258f185314d585cb6a3514a66c15e9cfc8cd45c936284c4fb7374603d7e"
     },
+    "palletface": {
+      "source": "puri-adityakumar/palletface",
+      "commit": "2da0d7e4e9e8afaf2cd817b3acb94b5ee1ba8dec",
+      "sourceType": "github",
+      "skillPath": "skills/palletface/SKILL.md",
+      "computedHash": "86635b68f9c24f0b775f8e8368975854cea70cbe631fa654185248d8995748d3"
+    },
     "pick-ui-library": {
       "source": "emilkowalski/skills",
       "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",

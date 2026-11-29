@@ -35,7 +35,7 @@ export default function Features() {
     >
       {/* Header */}
       <div className="mb-14 text-center">
-        <p className="mb-3 text-sm font-medium uppercase tracking-widest text-purple-400">
+        <p className="mb-3 text-sm font-medium uppercase tracking-widest text-brand">
           Features
         </p>
 
@@ -52,7 +52,7 @@ export default function Features() {
       {/* Cards Grid */}
       <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
         <FeatureCard
-          icon={<Zap className="h-8 w-8 text-purple-400" />}
+          icon={<Zap className="h-8 w-8 text-brand" />}
           title="Lightning Fast Uploads"
           description="Upload videos and images smoothly with a clean and user-friendly experience."
         />

@@ -83,7 +83,7 @@ function Tile({
       onClick={onSelect}
       aria-pressed={selected}
       className={`flex min-w-0 flex-col rounded-xl border p-3 text-left transition-colors duration-150 motion-reduce:transition-none ${focusRing} ${
-        selected ? "border-accent bg-accent-50/60 ring-1 ring-accent" : "border-line bg-surface hover:border-ink/25"
+        selected ? "border-brand bg-brand-soft/60 ring-1 ring-brand" : "border-line bg-surface hover:border-ink/25"
       }`}
     >
       <div className="flex h-36.5 w-full shrink-0 items-center justify-center overflow-hidden rounded-lg bg-canvas">
@@ -92,7 +92,7 @@ function Tile({
       <div className="mt-3 w-full min-w-0">
         <p className="min-h-10 text-sm font-medium leading-5">{f.name}</p>
         <p className="mt-0.5 whitespace-nowrap text-xs text-muted tabular-nums">{f.ratio} · {f.w}×{f.h}</p>
-        <span aria-hidden="true" className={`mt-2 inline-flex h-5 items-center rounded-md bg-accent px-1.5 text-xs font-medium text-white transition-opacity duration-150 motion-reduce:transition-none ${selected ? "opacity-100" : "opacity-0"}`}>
+        <span aria-hidden="true" className={`mt-2 inline-flex h-5 items-center rounded-md bg-brand px-1.5 text-xs font-medium text-white transition-opacity duration-150 motion-reduce:transition-none ${selected ? "opacity-100" : "opacity-0"}`}>
           Selected
         </span>
       </div>
@@ -172,10 +172,10 @@ export default function DemoCropper() {
             if (e.key === "Enter" || e.key === " ") { e.preventDefault(); inputRef.current?.click(); }
           }}
           className={`cursor-pointer rounded-2xl border border-dashed p-10 text-center transition-colors ${focusRing} ${
-            dragOver ? "border-accent bg-accent-50" : "border-ink/20 bg-surface hover:border-accent/60"
+            dragOver ? "border-brand bg-brand-soft" : "border-ink/20 bg-surface hover:border-brand/60"
           }`}
         >
-          <span className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl bg-accent-50 text-accent-strong">
+          <span className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl bg-brand-soft text-brand-strong">
             <UploadIcon />
           </span>
           <p className="mt-4 text-base font-medium">Drop a photo here, or click to choose one</p>
@@ -218,7 +218,7 @@ export default function DemoCropper() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={src} alt="Your photo" className="block w-full" draggable={false} />
             <span
-              className="pointer-events-none absolute h-5 w-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-accent shadow-md"
+              className="pointer-events-none absolute h-5 w-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-brand shadow-md"
               style={{ left: `${focus.x * 100}%`, top: `${focus.y * 100}%` }}
             />
           </div>

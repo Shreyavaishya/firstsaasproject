@@ -42,14 +42,14 @@ export default function Pricing() {
       <h2 className={`text-center ${sectionTitle}`}>Pricing</h2>
       <p className="mt-3 text-center text-ink-2">Start free. Paid plans are coming.</p>
       <div className="mx-auto mt-12 grid max-w-4xl gap-4 md:grid-cols-2">
-        <div className="flex flex-col rounded-2xl border border-accent/50 bg-surface p-7 ring-1 ring-accent/15">
+        <div className="flex flex-col rounded-2xl border border-brand/50 bg-surface p-7 ring-1 ring-brand/15">
           <h3 className="text-base font-semibold tracking-tight">Free</h3>
           <p className="mt-2 text-4xl font-semibold tracking-tight tabular-nums">$0</p>
           <Rows rows={freeRows} />
           <ul className="mt-5 flex-1 space-y-2.5 text-sm text-ink-2">
             {freePerks.map((i) => (
               <li key={i} className="flex items-start gap-2">
-                <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+                <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
                 {i}
               </li>
             ))}
@@ -62,7 +62,7 @@ export default function Pricing() {
         <div className="flex flex-col rounded-2xl border border-line bg-surface p-7">
           <h3 className="flex items-center gap-2 text-base font-semibold tracking-tight">
             Pro
-            <span className="rounded-md bg-accent-50 px-1.5 py-0.5 text-xs font-medium text-accent-strong">Coming soon</span>
+            <span className="rounded-md bg-brand-soft px-1.5 py-0.5 text-xs font-medium text-brand-strong">Coming soon</span>
           </h3>
           <p className="mt-2 text-4xl font-semibold tracking-tight text-muted">TBA</p>
           <Rows rows={proRows} />

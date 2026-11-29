@@ -14,23 +14,23 @@
   name: "pixora";
   color-scheme: light;
   --color-base-100: #ffffff;
-  --color-base-200: #f4f4f7;
-  --color-base-300: #e6e6ed;
-  --color-base-content: #111118;
-  --color-primary: #6a4df0;
+  --color-base-200: #f8f7f4;
+  --color-base-300: #e8e2da;
+  --color-base-content: #18181b;
+  --color-primary: #c2410c;
   --color-primary-content: #ffffff;
-  --color-secondary: #8d7af2;
+  --color-secondary: #c2410c;
   --color-secondary-content: #ffffff;
-  --color-accent: #5233d6;
+  --color-accent: #9a3412;
   --color-accent-content: #ffffff;
-  --color-neutral: #111118;
+  --color-neutral: #18181b;
   --color-neutral-content: #ffffff;
   --color-info: #2563eb;
   --color-info-content: #ffffff;
   --color-success: #17803d;
   --color-success-content: #ffffff;
   --color-warning: #d97706;
-  --color-warning-content: #111118;
+  --color-warning-content: #18181b;
   --color-error: #dc2626;
   --color-error-content: #ffffff;
   --radius-selector: 0.5rem;
@@ -45,23 +45,23 @@
 
 /*
   Landing page design tokens.
-  One accent hue (purple) with a tint ramp, a neutral gray canvas, white cards and
+  One accent hue (burnt orange) with a tint ramp, a neutral gray canvas, white cards and
   hairline borders. Prefixed names so they never collide with daisyUI's theme colors.
 */
 @theme {
-  --color-canvas: #f4f4f7;
+  --color-canvas: #f8f7f4;
   --color-surface: #ffffff;
-  --color-line: #e6e6ed;
+  --color-line: #e8e2da;
 
-  --color-ink: #111118;
-  --color-ink-2: #4b4b5e;
-  --color-muted: #6b6b7e;
+  --color-ink: #18181b;
+  --color-ink-2: #52525b;
+  --color-muted: #71717a;
 
-  --color-accent: #6a4df0;
-  --color-accent-strong: #5233d6;
-  --color-accent-50: #f3f0ff;
-  --color-accent-100: #e6e0ff;
-  --color-accent-200: #d3c9ff;
+  --color-accent: #c2410c;
+  --color-accent-strong: #9a3412;
+  --color-accent-50: #fff7ed;
+  --color-accent-100: #fed7aa;
+  --color-accent-200: #fdba74;
 
   --color-good: #17803d;
   --color-good-bg: #e6f6ec;
@@ -263,14 +263,14 @@
   --color-neutral-alpha-10: var(--color-gray-alpha-10);
 
   /* AlignUI Dynamic Primary Colors */
-  --color-primary-dark: #5233d6;
-  --color-primary-darker: var(--color-purple-700);
-  --color-primary-base: #6a4df0;
-  --color-primary-light: var(--color-purple-100);
-  --color-primary-lighter: var(--color-purple-50);
-  --color-primary-alpha-24: var(--color-purple-alpha-24);
-  --color-primary-alpha-16: var(--color-purple-alpha-16);
-  --color-primary-alpha-10: var(--color-purple-alpha-10);
+  --color-primary-dark: #9a3412;
+  --color-primary-darker: var(--color-orange-700);
+  --color-primary-base: #c2410c;
+  --color-primary-light: var(--color-orange-100);
+  --color-primary-lighter: var(--color-orange-50);
+  --color-primary-alpha-24: var(--color-orange-alpha-24);
+  --color-primary-alpha-16: var(--color-orange-alpha-16);
+  --color-primary-alpha-10: var(--color-orange-alpha-10);
 
   /* AlignUI Social Colors */
   --color-social-apple: oklch(0.00% 0.0000 0);
@@ -656,197 +656,6 @@
 }
 
 /* Dark Mode Support - Tailwind v4.1 CSS Variables */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]):not(.light) {
-    --color-bg-strong-950: var(--color-neutral-0);
-    --color-bg-surface-800: var(--color-neutral-200);
-    --color-bg-sub-300: var(--color-neutral-600);
-    --color-bg-soft-200: var(--color-neutral-700);
-    --color-bg-weak-50: var(--color-neutral-800);
-    --color-bg-weak-25: var(--color-neutral-900);
-    --color-bg-white-0: var(--color-neutral-950);
-
-    --color-text-strong-950: var(--color-neutral-0);
-    --color-text-sub-600: var(--color-neutral-400);
-    --color-text-soft-400: var(--color-neutral-500);
-    --color-text-disabled-300: var(--color-neutral-600);
-    --color-text-white-0: var(--color-neutral-950);
-
-    --color-stroke-strong-950: var(--color-neutral-0);
-    --color-stroke-sub-300: var(--color-neutral-600);
-    --color-stroke-soft-200: var(--color-neutral-800);
-    --color-stroke-white-0: var(--color-neutral-950);
-
-    --color-faded-dark: var(--color-neutral-300);
-    --color-faded-base: var(--color-neutral-500);
-    --color-faded-light: var(--color-neutral-alpha-24);
-    --color-faded-lighter: var(--color-neutral-alpha-10);
-
-    --color-information-dark: var(--color-blue-400);
-    --color-information-base: var(--color-blue-500);
-    --color-information-light: var(--color-blue-alpha-24);
-    --color-information-lighter: var(--color-blue-alpha-16);
-
-    --color-warning-dark: var(--color-orange-400);
-    --color-warning-base: var(--color-orange-600);
-    --color-warning-light: var(--color-orange-alpha-24);
-    --color-warning-lighter: var(--color-orange-alpha-16);
-
-    --color-error-dark: var(--color-red-400);
-    --color-error-base: var(--color-red-600);
-    --color-error-light: var(--color-red-alpha-24);
-    --color-error-lighter: var(--color-red-alpha-16);
-
-    --color-success-dark: var(--color-green-400);
-    --color-success-base: var(--color-green-600);
-    --color-success-light: var(--color-green-alpha-16);
-    --color-success-lighter: var(--color-green-alpha-10);
-
-    --color-away-dark: var(--color-yellow-400);
-    --color-away-base: var(--color-yellow-600);
-    --color-away-light: var(--color-yellow-alpha-24);
-    --color-away-lighter: var(--color-yellow-alpha-16);
-
-    --color-feature-dark: var(--color-purple-400);
-    --color-feature-base: var(--color-purple-500);
-    --color-feature-light: var(--color-purple-alpha-24);
-    --color-feature-lighter: var(--color-purple-alpha-16);
-
-    --color-verified-dark: var(--color-sky-400);
-    --color-verified-base: var(--color-sky-600);
-    --color-verified-light: var(--color-sky-alpha-24);
-    --color-verified-lighter: var(--color-sky-alpha-16);
-
-    --color-highlighted-dark: var(--color-pink-400);
-    --color-highlighted-base: var(--color-pink-600);
-    --color-highlighted-light: var(--color-pink-alpha-24);
-    --color-highlighted-lighter: var(--color-pink-alpha-16);
-
-    --color-stable-dark: var(--color-teal-400);
-    --color-stable-base: var(--color-teal-600);
-    --color-stable-light: var(--color-teal-alpha-24);
-    --color-stable-lighter: var(--color-teal-alpha-16);
-
-    --color-primary-base: var(--color-purple-400);
-    --color-primary-light: var(--color-purple-alpha-16);
-    --color-primary-lighter: var(--color-purple-alpha-10);
-
-    --color-overlay-gray: oklch(32.11% 0.0000 0 / 56%);
-    --color-overlay-slate: oklch(30.90% 0.0210 265.90 / 56%);
-    --color-overlay: var(--color-overlay-gray);
-    
-    --color-social-apple: oklch(100.00% 0.0000 0);
-    --color-social-twitter: oklch(100.00% 0.0000 0);
-    --color-social-github: oklch(100.00% 0.0000 0);
-    --color-social-notion: oklch(100.00% 0.0000 0);
-    --color-social-tidal: oklch(100.00% 0.0000 0);
-    --color-social-amazon: oklch(100.00% 0.0000 0);
-    --color-social-zendesk: oklch(100.00% 0.0000 0);
-
-    
-    --shadow-complex-12: 0 80px 80px -40px rgba(23, 23, 23, 0),
-      0 48px 48px -24px rgba(23, 23, 23, 0);
-    
-    --shadow-colored-gray: 0 20px 20px -10px rgba(23, 23, 23, 0),
-      0 10px 10px -5px rgba(23, 23, 23, 0),
-      0 6px 6px -3px rgba(23, 23, 23, 0),
-      0 3px 3px -1.5px rgba(23, 23, 23, 0),
-      0 1px 1px -0.5px rgba(23, 23, 23, 0),
-      0 0 0 1px rgba(23, 23, 23, 0);
-    
-    --shadow-complex: 0 20px 20px -10px rgba(23, 23, 23, 0),
-      0 10px 10px -5px rgba(23, 23, 23, 0),
-      0 6px 6px -3px rgba(23, 23, 23, 0),
-      0 3px 3px -1.5px rgba(23, 23, 23, 0),
-      0 1px 1px -0.5px rgba(23, 23, 23, 0),
-      0 0 0 1px #262626,
-      0 -1px 1px -0.5px rgba(23, 23, 23, 0.04) inset;
-    
-    --shadow-complex-2: 0 10px 10px -5px rgba(23, 23, 23, 0),
-      0 6px 6px -3px rgba(23, 23, 23, 0),
-      0 3px 3px -1.5px rgba(23, 23, 23, 0),
-      0 1px 1px -0.5px rgba(23, 23, 23, 0),
-      0 0 0 1px rgba(23, 23, 23, 0);
-    
-    --shadow-complex-4: 0 3px 3px -1.5px rgba(23, 23, 23, 0.04),
-      0 1px 1px -0.5px rgba(23, 23, 23, 0.04),
-      0 0 0 1px rgba(23, 23, 23, 0.02);
-    
-    --shadow-complex-5: 0 0 6px 0 rgba(255, 255, 255, 0.24) inset,
-      0 40px 40px -20px rgba(23, 23, 23, 0.04),
-      0 10px 10px -5px rgba(23, 23, 23, 0.04),
-      0 6px 6px -3px rgba(23, 23, 23, 0),
-      0 3px 3px -1.5px rgba(23, 23, 23, 0),
-      0 1px 1px -0.5px rgba(23, 23, 23, 0);
-    
-    --shadow-complex-6: 0 40px 40px -20px rgba(23, 23, 23, 0.04),
-      0 10px 10px -5px rgba(23, 23, 23, 0.04),
-      0 6px 6px -3px rgba(23, 23, 23, 0),
-      0 3px 3px -1.5px rgba(23, 23, 23, 0),
-      0 1px 1px -0.5px rgba(23, 23, 23, 0),
-      0 0 6px 0 rgba(255, 255, 255, 0.24) inset;
-    
-    --shadow-complex-7: 0 1px 2px 0 rgba(14, 18, 27, 0.24),
-      0 0 0 1px var(--color-primary-base);
-    
-    --shadow-complex-8: 0 20px 20px -10px rgba(23, 23, 23, 0.04),
-      0 10px 10px -5px rgba(23, 23, 23, 0.04),
-      0 6px 6px -3px rgba(23, 23, 23, 0.04),
-      0 3px 3px -1.5px rgba(23, 23, 23, 0.04),
-      0 1px 1px -0.5px rgba(23, 23, 23, 0.04),
-      0 0 0 1px rgba(23, 23, 23, 0.08),
-      0 -1px 1px -0.5px rgba(23, 23, 23, 0.06) inset;
-    
-    --shadow-complex-9: 0 80px 40px -20px rgba(23, 23, 23, 0.04),
-      0 40px 40px -20px rgba(23, 23, 23, 0.04),
-      0 10px 10px -5px rgba(23, 23, 23, 0.04),
-      0 6px 6px -3px rgba(23, 23, 23, 0),
-      0 3px 3px -1.5px rgba(23, 23, 23, 0),
-      0 1px 1px -0.5px rgba(23, 23, 23, 0),
-      0 0 6px 0 rgba(255, 255, 255, 0.04) inset;
-    
-    --shadow-complex-10: 0 3px 3px -1.5px rgba(23, 23, 23, 0),
-      0 1px 1px -0.5px rgba(23, 23, 23, 0);
-    
-    --shadow-complex-11: 0 -1px 1px -0.5px rgba(23, 23, 23, 0.04) inset,
-      0 20px 20px -10px rgba(23, 23, 23, 0),
-      0 10px 10px -5px rgba(23, 23, 23, 0),
-      0 6px 6px -3px rgba(23, 23, 23, 0),
-      0 3px 3px -1.5px rgba(23, 23, 23, 0),
-      0 1px 1px -0.5px rgba(23, 23, 23, 0),
-      0 0 0 1px rgba(23, 23, 23, 0);
-    
-    --shadow-custom-input: 0 3px 3px -1.5px rgba(23, 23, 23, 0),
-      0 1px 1px -0.5px rgba(23, 23, 23, 0),
-      0 0 0 1px #262626;
-    
-    --shadow-custom-input-2: 0 3px 3px -1.5px rgba(23, 23, 23, 0),
-      0 1px 1px -0.5px rgba(23, 23, 23, 0),
-      0 0 0 1px #262626;
-    
-    --shadow-custom-input-3: 0 3px 3px -1.5px rgba(23, 23, 23, 0.06),
-      0 1px 1px -0.5px rgba(23, 23, 23, 0.06);
-    
-    --shadow-custom-input-4: 0 3px 3px -1.5px rgba(23, 23, 23, 0.04),
-      0 1px 1px -0.5px rgba(23, 23, 23, 0.04),
-      0 0 0 1px rgba(23, 23, 23, 0);
-    
-    --shadow-custom-input-active: 0 6px 6px -3px rgba(23, 23, 23, 0.02),
-      0 3px 3px -1.5px rgba(23, 23, 23, 0.04),
-      0 1px 1px -0.5px rgba(23, 23, 23, 0.04),
-      0 0 0 1.4px var(--color-primary-base);
-    
-    --shadow-gray-shadow: 0 0 0 1px #262626;
-    
-    --shadow-gray-shadow-4: 0 6px 6px -3px rgba(23, 23, 23, 0),
-      0 3px 3px -1.5px rgba(23, 23, 23, 0),
-      0 1px 1px -0.5px rgba(23, 23, 23, 0),
-      0 0 0 1px #262626,
-      0 -1px 1px -0.5px rgba(23, 23, 23, 0) inset;
-    
-  }
-}
-
 /* Class-based Dark Mode Support */
 .dark, [data-theme="dark"], [data-theme="black"], [data-theme="night"], [data-theme="dracula"], [data-theme="dim"], [data-theme="business"], [data-theme="luxury"], [data-theme="coffee"], [data-theme="forest"], [data-theme="synthwave"], [data-theme="halloween"], [data-theme="aqua"], [data-theme="sunset"], [data-theme="abyss"] {
   --color-bg-strong-950: var(--color-neutral-0);
@@ -918,9 +727,9 @@
   --color-stable-light: var(--color-teal-alpha-24);
   --color-stable-lighter: var(--color-teal-alpha-16);
 
-  --color-primary-base: var(--color-purple-400);
-  --color-primary-light: var(--color-purple-alpha-16);
-  --color-primary-lighter: var(--color-purple-alpha-10);
+  --color-primary-base: var(--color-orange-400);
+  --color-primary-light: var(--color-orange-alpha-16);
+  --color-primary-lighter: var(--color-orange-alpha-10);
 
   --color-overlay-gray: oklch(32.11% 0.0000 0 / 56%);
   --color-overlay-slate: oklch(30.90% 0.0210 265.90 / 56%);
@@ -1099,3 +908,54 @@
 }
 
 /* Preserve Pixora body styling and Next.js Inter font. */
+
+/* Scoped dashboard appearance; DaisyUI remains for unmigrated pages. */
+[data-pixora-appearance="light"] { color-scheme: light; }
+[data-pixora-appearance="dark"] { color-scheme: dark; }
+
+/* Explicit dashboard appearance is the single source of truth. */
+[data-pixora-appearance="light"] {
+  --color-bg-weak-50: #f8f7f4;
+  --color-bg-white-0: #ffffff;
+  --color-text-strong-950: #18181b;
+  --color-text-sub-600: #52525b;
+  --color-stroke-soft-200: #e8e2da;
+}
+[data-pixora-appearance="dark"] {
+  --color-bg-weak-50: #18181b;
+  --color-bg-white-0: #18181b;
+  --color-text-strong-950: #fafafa;
+  --color-text-sub-600: #a1a1aa;
+  --color-stroke-soft-200: #27272a;
+  --color-base-100: #18181b;
+  --color-base-200: #18181b;
+  --color-base-300: #27272a;
+  --color-base-content: #fafafa;
+  --color-primary: #fb923c;
+  --color-primary-content: #18181b;
+}
+
+/* Pixora brand tokens, separate from DaisyUI's accent namespace. */
+@theme static {
+  --color-brand: #c2410c;
+  --color-brand-strong: #9a3412;
+  --color-brand-soft: #fff7ed;
+  --color-brand-border: #fed7aa;
+  --color-ink-hover: #27272a;
+}
+/* Temporary bridge for pages still using DaisyUI. */
+[data-pixora-appearance="light"] {
+  --color-base-100: #ffffff;
+  --color-base-200: #f8f7f4;
+  --color-base-300: #e8e2da;
+  --color-base-content: #18181b;
+  --color-primary: var(--color-brand);
+  --color-primary-content: #ffffff;
+  --color-accent: var(--color-brand);
+  --color-accent-content: #ffffff;
+}
+
+@theme static {
+  --color-warm-surface: #fcfaf7;
+  --color-warm-hover: #f1ede7;
+}

@@ -12,15 +12,15 @@ type Usage = {
 
 // One figure: small muted label, big number, muted "of limit", and a thin bar underneath
 function Stat({ label, value, of, pct }: { label: string; value: string; of: string; pct: number }) {
-    const color = pct >= 100 ? "progress-error" : pct >= 80 ? "progress-warning" : "progress-primary"
+    const color = pct >= 100 ? "bg-red-500" : pct >= 80 ? "bg-amber-500" : "bg-brand"
     return (
-        <div className="bg-base-100 px-5 py-4">
-            <p className="text-xs text-base-content/60">{label}</p>
+        <div className="bg-white px-5 py-4">
+            <p className="text-xs text-muted">{label}</p>
             <p className="mt-1 flex items-baseline gap-1.5">
                 <span className="text-2xl font-semibold tracking-tight tabular-nums">{value}</span>
-                <span className="text-sm text-base-content/60 tabular-nums">of {of}</span>
+                <span className="text-sm text-muted tabular-nums">of {of}</span>
             </p>
-            <progress className={`progress ${color} mt-3 h-1.5 w-full`} value={pct} max={100}></progress>
+            <div role="progressbar" aria-label={label} aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} className="mt-3 h-1.5 overflow-hidden rounded-full bg-brand-border"><div className={`h-full rounded-full ${color}`} style={{width: `${pct}%`}} /></div>
         </div>
     )
 }
@@ -47,7 +47,7 @@ export default function UsageMeter({ refreshKey = 0 }: { refreshKey?: number }) 
 
     return (
         <div className="mb-6">
-            <div className="grid gap-px overflow-hidden rounded-2xl border border-base-300 bg-base-300 sm:grid-cols-2">
+            <div className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
                 <Stat
                     label="Exports this month"
                     value={String(usage.exportsUsed)}
@@ -61,7 +61,7 @@ export default function UsageMeter({ refreshKey = 0 }: { refreshKey?: number }) 
                     pct={pct(usage.storageUsed, usage.storageLimit)}
                 />
             </div>
-            <p className="mt-2 text-xs text-base-content/60">
+            <p className="mt-2 text-xs text-muted">
                 Free plan · exports reset on {resets}
             </p>
         </div>

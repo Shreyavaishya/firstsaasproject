@@ -20,7 +20,27 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <ClerkProvider>
+    <ClerkProvider appearance={{
+      variables: {
+        colorPrimary: "#c2410c",
+        colorBackground: "#faf8f5",
+        colorForeground: "#18181b",
+        colorMuted: "#f0ede7",
+        colorMutedForeground: "#716b65",
+        colorInput: "#faf8f5",
+        colorInputForeground: "#18181b",
+        colorBorder: "#e3ddd4",
+        borderRadius: "0.625rem",
+        colorScheme: "light",
+      },
+      elements: {
+        navbar: { backgroundColor: "#f0ede7" },
+        navbarButton: { "&[data-active=true]": { backgroundColor: "#f5e5d6", color: "#9a3412" } },
+        pageScrollBox: { backgroundColor: "#faf8f5" },
+        card: { backgroundColor: "#faf8f5" },
+        cardBox: { backgroundColor: "#faf8f5" },
+      },
+    }}>
 
     <html lang="en">
       <body className={inter.className}>{children}</body>

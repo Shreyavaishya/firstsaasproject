@@ -9,15 +9,16 @@ export default function Navbar() {
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", onScroll);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const navLink = `rounded-md transition-colors hover:text-ink ${focusRing}`;
+  const navLink = `rounded-md motion-safe:transition-colors motion-safe:duration-150 hover:text-ink ${focusRing}`;
 
   return (
     <header
-      className={`fixed top-0 z-50 w-full transition-colors ${
+      className={`fixed top-0 z-50 w-full motion-safe:transition-colors motion-safe:duration-150 ${
         scrolled ? "border-b border-line bg-canvas/80 backdrop-blur" : "border-b border-transparent bg-transparent"
       }`}
     >
@@ -31,7 +32,7 @@ export default function Navbar() {
             const target = document.getElementById("try");
             if (!target) return;
             event.preventDefault();
-            target.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start" });
+            target.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
             window.history.replaceState(null, "", "#try");
           }} className={navLink}>Try it</a>
           <a href="#how-it-works" className={navLink}>How it works</a>
@@ -40,7 +41,7 @@ export default function Navbar() {
         </nav>
 
         <div className="flex items-center gap-4">
-          <Link href="/sign-in" className={`rounded-md text-sm text-ink-2 transition-colors hover:text-ink ${focusRing}`}>
+          <Link href="/sign-in" className={`rounded-md text-sm text-ink-2 motion-safe:transition-colors motion-safe:duration-150 hover:text-ink ${focusRing}`}>
             Log in
           </Link>
           <Link href="/sign-up" className={btnPrimary}>Try free</Link>

@@ -9,7 +9,7 @@ import { Image as ImageIcon, Upload, Home } from 'lucide-react'
 // 🚀 Dynamically load your Client Wrapper Button to eliminate Hydration errors
 const ClientUserButton = dynamic(() => import('@/components/ClientUserButton'), {
   ssr: false,
-  loading: () => <div className="h-8 w-8 animate-pulse rounded-full bg-base-300" />,
+  loading: () => <div className="h-8 w-8 motion-safe:animate-pulse rounded-full bg-base-300" />,
 });
 
 // 🎨 Themes offered in the dropdown. "pixora" is the default look.
@@ -31,7 +31,8 @@ export default function AppLayout({
 
   // Load the user's saved choice from the browser on startup
   useEffect(() => {
-    const savedTheme = localStorage.getItem("pixora-theme") || "pixora"
+    const stored = localStorage.getItem("pixora-theme")
+    const savedTheme = stored && AVAILABLE_THEMES.includes(stored) ? stored : "pixora"
     setTheme(savedTheme)
     document.documentElement.setAttribute("data-theme", savedTheme)
   }, [])
@@ -61,18 +62,18 @@ export default function AppLayout({
 
           <div>
             <p className="px-2 pb-1.5 text-xs font-medium text-base-content/60">Menu</p>
-            <nav className="space-y-1">
+            <nav aria-label="Main navigation" className="space-y-1">
               {navItems.map((item) => {
                 const Icon = item.icon
-                const isActive = pathname === item.href
+                const isActive = pathname === item.href || pathname.startsWith(`${item.href}/`)
                 return (
                   <Link
                     key={item.href}
                     href={item.href}
                     aria-current={isActive ? "page" : undefined}
-                    className={`flex items-center gap-2.5 rounded-lg border px-3 py-2 text-sm font-medium transition-colors ${
+                    className={`flex items-center gap-2.5 rounded-lg border px-3 py-2 text-label-sm motion-safe:transition-[background-color,border-color,box-shadow,scale] motion-safe:duration-150 motion-safe:active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
                       isActive
-                        ? "border-base-300 bg-base-100"
+                        ? "border-base-300 bg-base-100 shadow-regular-xs"
                         : "border-transparent text-base-content/70 hover:bg-base-100/60 hover:text-base-content"
                     }`}
                   >
@@ -92,7 +93,7 @@ export default function AppLayout({
               id="theme-select"
               value={theme}
               onChange={(e) => handleThemeChange(e.target.value)}
-              className="select select-sm w-full capitalize"
+              className="select select-sm w-full capitalize shadow-regular-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               {AVAILABLE_THEMES.map((t) => (
                 <option key={t} value={t}>{t}</option>
@@ -102,7 +103,7 @@ export default function AppLayout({
         </div>
 
         {/* Account footer */}
-        <button type="button" disabled={!isLoaded || !user} onClick={() => openUserProfile()} aria-label="Open account settings" className="flex w-full items-center justify-between rounded-xl border border-base-300 bg-base-100 p-3 text-left transition-colors hover:bg-base-200 focus-visible:outline-2 focus-visible:outline-primary disabled:opacity-60">
+        <button type="button" disabled={!isLoaded || !user} onClick={() => openUserProfile()} aria-label="Open account settings" className="flex w-full items-center justify-between rounded-xl border border-base-300 bg-base-100 p-3 text-left shadow-regular-xs motion-safe:transition-[background-color,box-shadow,scale] motion-safe:duration-150 enabled:cursor-pointer enabled:hover:bg-base-200 enabled:hover:shadow-regular-sm motion-safe:enabled:active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-60">
           <div className="flex flex-col">
             <span className="text-xs text-base-content/60">Workspace</span>
             <span className="text-sm font-medium">Creator Panel</span>
@@ -118,16 +119,16 @@ export default function AppLayout({
             <span className="text-lg font-semibold tracking-tight">Pixora</span>
             <ClientUserButton />
           </div>
-          <nav className="flex gap-1 overflow-x-auto px-3 pb-3">
+          <nav aria-label="Mobile navigation" className="flex gap-1 overflow-x-auto px-3 pb-3 pt-1">
             {navItems.map((item) => {
               const Icon = item.icon
-              const isActive = pathname === item.href
+              const isActive = pathname === item.href || pathname.startsWith(`${item.href}/`)
               return (
                 <Link
                   key={item.href}
                   href={item.href}
                   aria-current={isActive ? "page" : undefined}
-                  className={`flex shrink-0 items-center gap-2 rounded-lg border px-3 py-1.5 text-sm font-medium ${
+                  className={`flex shrink-0 items-center gap-2 rounded-lg border px-3 py-2 text-label-sm focus-visible:outline-2 focus-visible:outline-primary motion-safe:transition-colors motion-safe:duration-150 ${
                     isActive ? "border-base-300 bg-base-200" : "border-transparent text-base-content/70"
                   }`}
                 >

@@ -61,7 +61,7 @@ function VideoUpload() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!file) return;
+    if (!file || isUploading) return;
     setErrorMsg(null);
 
     if (file.size > MAX_FILE_SIZE) {
@@ -105,16 +105,17 @@ function VideoUpload() {
   };
 
   return (
-    <main className="min-h-screen">
+    <main className="min-h-screen bg-canvas text-ink">
       <div className="mx-auto max-w-3xl px-6 py-8">
-        <header className="mb-6">
-          <h1 className="text-2xl font-semibold tracking-tight">Upload a video</h1>
-          <p className="mt-0.5 text-sm text-base-content/60">
+        <header className="mb-8">
+          <p className="mb-2 text-xs font-semibold tracking-widest text-brand">CREATOR TOOLS</p>
+          <h1 className="text-3xl font-semibold tracking-tight">Upload a video</h1>
+          <p className="mt-0.5 text-sm text-muted">
             Add your video, title, and description. Everything is saved to your library.
           </p>
         </header>
 
-        <div className="rounded-2xl border border-base-300 bg-base-100 p-6 sm:p-8">
+        <div className="rounded-2xl border border-line bg-surface p-6 sm:p-8">
           <form onSubmit={handleSubmit} className="space-y-6">
             {/* Title */}
             <div>
@@ -127,7 +128,7 @@ function VideoUpload() {
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="Enter video title"
-                className="input w-full"
+                className="w-full rounded-xl border border-line bg-warm-surface px-4 py-3 text-sm outline-none focus:border-brand focus:ring-1 focus:ring-brand"
                 required
               />
             </div>
@@ -143,7 +144,7 @@ function VideoUpload() {
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="Write a short description about your video"
                 rows={5}
-                className="textarea w-full"
+                className="w-full resize-y rounded-xl border border-line bg-warm-surface px-4 py-3 text-sm outline-none focus:border-brand focus:ring-1 focus:ring-brand"
               />
             </div>
 
@@ -151,35 +152,36 @@ function VideoUpload() {
             <div>
               <p className="mb-1.5 text-sm font-medium">Video File</p>
 
-              <div className="rounded-xl border border-dashed border-base-content/20 p-6 transition-colors hover:border-primary/60">
-                <label className="flex cursor-pointer flex-col items-center justify-center text-center">
-                  <span className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
+              <div className="rounded-xl border border-dashed border-line bg-warm-surface p-8 motion-safe:transition-colors hover:border-brand/60">
+                <label className="flex cursor-pointer flex-col items-center justify-center rounded-lg text-center focus-within:outline-2 focus-within:outline-brand">
+                  <span className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-brand-soft text-brand">
                     <Upload className="h-5 w-5" />
                   </span>
 
                   <p className="text-base font-medium">Click to choose a video</p>
-                  <p className="mt-1 text-sm text-base-content/60">
+                  <p className="mt-1 text-sm text-muted">
                     MP4, MOV, AVI supported • Max size 40 MB
                   </p>
 
                   <input
                     type="file"
                     accept="video/*"
-                    onChange={(e) => setFile(e.target.files?.[0] || null)}
-                    className="hidden"
+                    onChange={(e) => { setFile(e.target.files?.[0] || null); setErrorMsg(null); }}
+                    disabled={isUploading}
+                    className="sr-only"
                     required
                   />
                 </label>
 
                 {/* Selected file */}
                 {file && (
-                  <div className="mt-5 flex items-center gap-3 rounded-xl border border-base-300 bg-base-200 p-3">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-base-100 text-base-content/70">
+                  <div className="mt-5 flex items-center gap-3 rounded-xl border border-line bg-warm-surface p-3">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-surface text-ink-2">
                       <FileVideo className="h-5 w-5" />
                     </span>
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-sm font-medium">{file.name}</p>
-                      <p className="text-xs text-base-content/60 tabular-nums">
+                      <p className="text-xs text-muted tabular-nums">
                         {(file.size / (1024 * 1024)).toFixed(2)} MB
                       </p>
                     </div>
@@ -190,27 +192,27 @@ function VideoUpload() {
 
             {isUploading && (
               <div>
-                <progress className="progress progress-primary h-1.5 w-full" value={progress} max={100}></progress>
-                <p className="mt-2 text-sm text-base-content/60">
+                <progress aria-label="Upload progress" className="h-2 w-full overflow-hidden rounded-full accent-brand" value={progress} max={100} />
+                <p className="mt-2 text-sm text-muted">
                   {progress < 100 ? `Uploading… ${progress}%` : "Optimizing your video…"}
                 </p>
               </div>
             )}
 
             {errorMsg && (
-              <div className="alert alert-error text-sm">
+              <div role="alert" className="rounded-xl border border-red-200 bg-red-50 p-3 text-red-800 text-sm">
                 <span>{errorMsg}</span>
               </div>
             )}
 
             <button
               type="submit"
-              disabled={isUploading}
-              className="btn btn-neutral w-full gap-2 disabled:cursor-not-allowed disabled:opacity-70"
+              disabled={isUploading || !file}
+              className="inline-flex min-h-11 items-center justify-center rounded-xl bg-ink px-4 py-3 text-sm font-medium text-white hover:bg-ink-hover disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand motion-safe:transition-colors w-full gap-2 disabled:cursor-not-allowed disabled:opacity-70"
             >
               {isUploading ? (
                 <>
-                  <Upload className="h-5 w-5 animate-pulse" />
+                  <Upload className="h-5 w-5 motion-safe:animate-pulse" />
                   Uploading...
                 </>
               ) : (

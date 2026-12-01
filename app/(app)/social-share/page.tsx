@@ -156,7 +156,9 @@ export default function SocialShare() {
         format: "jpg",
         quality: "auto",
       });
-      const blob = await (await fetch(url)).blob();
+      const response = await fetch(url);
+      if (!response.ok) throw new Error("Download failed");
+      const blob = await response.blob();
       const blobUrl = window.URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = blobUrl;
@@ -220,53 +222,55 @@ export default function SocialShare() {
   const current = socialFormats[selectedFormat];
 
   return (
-    <main className="min-h-screen">
+    <main className="min-h-screen bg-canvas text-ink">
       <div className="mx-auto max-w-5xl px-6 py-8">
-        <header className="mb-6">
-          <h1 className="text-2xl font-semibold tracking-tight">Social Studio</h1>
-          <p className="mt-0.5 text-sm text-base-content/60">
+        <header className="mb-8">
+          <p className="mb-2 text-xs font-semibold tracking-widest text-brand">CREATOR TOOLS</p>
+          <h1 className="text-3xl font-semibold tracking-tight">Social Studio</h1>
+          <p className="mt-0.5 text-sm text-muted">
             Upload an image, choose a platform, and download the exact size.
           </p>
         </header>
 
         {/* Upload */}
-        <section className="rounded-2xl border border-base-300 bg-base-100 p-6">
+        <section className="rounded-2xl border border-line bg-surface p-6">
           <h2 className="mb-4 text-base font-semibold">Upload an image</h2>
 
-          <div className="rounded-xl border border-dashed border-base-content/20 p-6 transition-colors hover:border-primary/60">
-            <label className="flex cursor-pointer flex-col items-center justify-center text-center">
-              <span className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
+          <div className="rounded-xl border border-dashed border-line bg-warm-surface p-8 motion-safe:transition-colors hover:border-brand/60">
+            <label className="flex cursor-pointer flex-col items-center justify-center rounded-lg text-center focus-within:outline-2 focus-within:outline-brand">
+              <span className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-brand-soft text-brand">
                 <Upload className="h-5 w-5" />
               </span>
 
               <p className="text-base font-medium">Click to choose an image</p>
-              <p className="mt-1 text-sm text-base-content/60">JPG, PNG, WEBP • Max 10 MB</p>
+              <p className="mt-1 text-sm text-muted">JPG, PNG, WEBP • Max 10 MB</p>
 
               <input
                 type="file"
                 accept="image/*"
                 onChange={handleFileUpload}
-                className="hidden"
+                disabled={isUploading}
+                className="sr-only"
               />
             </label>
           </div>
 
           {isUploading && (
             <div className="mt-5">
-              <div className="h-1.5 w-full overflow-hidden rounded-full bg-base-300">
+              <div className="h-1.5 w-full overflow-hidden rounded-full bg-line">
                 <div
-                  className="h-full rounded-full bg-primary transition-all"
+                  className="h-full rounded-full bg-brand transition-all"
                   style={{ width: `${progress}%` }}
                 />
               </div>
-              <p className="mt-2 text-sm text-base-content/60">
+              <p className="mt-2 text-sm text-muted">
                 {progress < 100 ? `Uploading… ${progress}%` : "Saving to your library…"}
               </p>
             </div>
           )}
 
           {errorMsg && (
-            <div className="alert alert-error mt-5 text-sm">
+            <div role="alert" className="rounded-xl border border-red-200 bg-red-50 p-3 text-red-800 mt-5 text-sm">
               <span>{errorMsg}</span>
             </div>
           )}
@@ -275,9 +279,9 @@ export default function SocialShare() {
         {/* Format + Preview */}
         {uploadedImage && (
           <div className="mt-4 grid gap-4 lg:grid-cols-2">
-            <section className="rounded-2xl border border-base-300 bg-base-100 p-6">
+            <section className="rounded-2xl border border-line bg-surface p-6">
               <h2 className="text-base font-semibold">Format</h2>
-              <p className="mt-0.5 text-xs text-base-content/60">Pick the platform size</p>
+              <p className="mt-0.5 text-xs text-muted">Pick the platform size</p>
 
               <div role="radiogroup" aria-label="Social media format" className="mt-4 space-y-1.5">
                 {formatNames.map((name) => {
@@ -290,14 +294,14 @@ export default function SocialShare() {
                       role="radio"
                       aria-checked={active}
                       onClick={() => setSelectedFormat(name)}
-                      className={`flex w-full items-center justify-between gap-3 rounded-lg border px-3 py-2.5 text-left text-sm transition-colors ${
+                      className={`flex w-full items-center justify-between gap-3 rounded-lg border px-3 py-2.5 text-left text-sm motion-safe:transition-colors ${
                         active
-                          ? "border-primary bg-primary/5 ring-1 ring-primary"
-                          : "border-base-300 hover:border-base-content/25"
+                          ? "border-brand bg-brand-soft ring-1 ring-brand"
+                          : "border-line hover:border-brand-border"
                       }`}
                     >
                       <span className="font-medium">{name}</span>
-                      <span className="text-xs text-base-content/60 tabular-nums">
+                      <span className="text-xs text-muted tabular-nums">
                         {f.width}×{f.height}
                       </span>
                     </button>
@@ -306,15 +310,15 @@ export default function SocialShare() {
               </div>
 
               {/* The selected size, at a glance */}
-              <div className="mt-5 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-base-300 bg-base-300">
-                <div className="bg-base-100 px-4 py-3">
-                  <p className="text-xs text-base-content/60">Resolution</p>
+              <div className="mt-5 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line">
+                <div className="bg-surface px-4 py-3">
+                  <p className="text-xs text-muted">Resolution</p>
                   <p className="mt-0.5 text-lg font-semibold tracking-tight tabular-nums">
                     {current.width}×{current.height}
                   </p>
                 </div>
-                <div className="bg-base-100 px-4 py-3">
-                  <p className="text-xs text-base-content/60">Aspect ratio</p>
+                <div className="bg-surface px-4 py-3">
+                  <p className="text-xs text-muted">Aspect ratio</p>
                   <p className="mt-0.5 text-lg font-semibold tracking-tight tabular-nums">
                     {current.aspectRatio}
                   </p>
@@ -322,15 +326,15 @@ export default function SocialShare() {
               </div>
 
               <button
-                className="btn btn-neutral mt-5 w-full gap-2"
+                className="inline-flex min-h-11 items-center justify-center rounded-xl bg-ink px-4 py-3 text-sm font-medium text-white hover:bg-ink-hover disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand motion-safe:transition-colors mt-5 w-full gap-2"
                 onClick={handleDownload}
-                disabled={isDownloading}
+                disabled={isDownloading || isZipping || isTransforming}
               >
                 <Download className="h-5 w-5" />
-                Download for {selectedFormat}
+                {isDownloading ? "Downloading…" : "Download selected size"}
               </button>
               <button
-                className="btn btn-outline mt-2 w-full gap-2"
+                className="inline-flex min-h-11 items-center justify-center rounded-xl border border-line bg-surface px-4 py-3 text-sm font-medium text-ink hover:bg-warm-hover disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-brand motion-safe:transition-colors mt-2 w-full gap-2"
                 onClick={handleDownloadAll}
                 disabled={isZipping || isDownloading}
               >
@@ -339,21 +343,21 @@ export default function SocialShare() {
               </button>
             </section>
 
-            <section className="rounded-2xl border border-base-300 bg-base-100 p-6">
+            <section className="rounded-2xl border border-line bg-surface p-6">
               <h2 className="text-base font-semibold">Preview</h2>
-              <p className="mt-0.5 text-xs text-base-content/60">{selectedFormat}</p>
+              <p className="mt-0.5 text-xs text-muted">{selectedFormat}</p>
 
-              <div className="relative mt-4 flex min-h-80 items-center justify-center rounded-xl bg-base-200 p-4">
+              <div className="relative mt-4 flex h-[460px] items-center justify-center rounded-xl bg-warm-surface p-4">
                 {isTransforming && (
-                  <div className="absolute inset-0 z-10 flex items-center justify-center rounded-xl bg-base-200/70 backdrop-blur-sm">
+                  <div className="absolute inset-0 z-10 flex items-center justify-center rounded-xl bg-warm-surface/70 backdrop-blur-sm">
                     <div className="flex flex-col items-center gap-3">
-                      <div className="h-8 w-8 animate-spin rounded-full border-2 border-base-300 border-t-primary"></div>
-                      <p className="text-sm text-base-content/70">Transforming image...</p>
+                      <div className="h-8 w-8 motion-safe:animate-spin rounded-full border-2 border-line border-t-primary"></div>
+                      <p className="text-sm text-ink-2">Transforming image...</p>
                     </div>
                   </div>
                 )}
 
-                <div className="overflow-hidden rounded-lg border border-base-300">
+                <div className="overflow-hidden rounded-lg border border-line">
                   <CldImage
                     width={current.width}
                     height={current.height}
@@ -365,6 +369,7 @@ export default function SocialShare() {
                     gravity="auto"
                     ref={imageRef}
                     onLoad={() => setIsTransforming(false)}
+                    onError={() => { setIsTransforming(false); setErrorMsg("Could not load the preview."); }}
                     className="max-h-105 w-auto object-contain"
                   />
                 </div>

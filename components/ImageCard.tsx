@@ -41,35 +41,35 @@ const ImageCard: React.FC<ImageCardProps> = ({ image, onDelete }) => {
     }
 
     return (
-        <div className="overflow-hidden rounded-2xl border border-base-300 bg-base-100">
-            <figure className="aspect-video bg-base-200">
+        <div className="overflow-hidden rounded-2xl border border-line bg-surface">
+            <figure className="aspect-video bg-canvas">
                 <img src={thumb} alt={image.title} className="h-full w-full object-cover" />
             </figure>
             <div className="p-4">
                 <h2 className="break-words text-base font-semibold tracking-tight">{image.title}</h2>
-                <p className="mt-0.5 text-xs text-base-content/60">
+                <p className="mt-0.5 text-xs text-muted">
                     Uploaded {dayjs(image.createdAt).fromNow()}
                 </p>
 
-                <dl className="mt-4 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-base-300 bg-base-300 text-sm">
-                    <div className="bg-base-100 px-3 py-2">
-                        <dt className="text-xs text-base-content/60">File size</dt>
+                <dl className="mt-4 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line text-sm">
+                    <div className="bg-surface px-3 py-2">
+                        <dt className="text-xs text-muted">File size</dt>
                         <dd className="font-medium tabular-nums">{filesize(Number(image.originalSize))}</dd>
                     </div>
-                    <div className="bg-base-100 px-3 py-2">
-                        <dt className="text-xs text-base-content/60">Dimensions</dt>
+                    <div className="bg-surface px-3 py-2">
+                        <dt className="text-xs text-muted">Dimensions</dt>
                         <dd className="font-medium tabular-nums">{image.width}×{image.height}</dd>
                     </div>
                 </dl>
 
                 {confirming ? (
-                    <div className="mt-4 rounded-lg border border-error/30 bg-error/10 p-3">
+                    <div className="mt-4 rounded-lg border border-red-200 bg-red-50 p-3">
                         <p className="text-sm font-medium">Delete this image? This can&apos;t be undone.</p>
                         <div className="mt-2 flex justify-end gap-2">
-                            <button className="btn btn-ghost btn-sm" disabled={busy} onClick={() => setConfirming(false)}>
+                            <button className="inline-flex h-8 items-center justify-center gap-2 rounded-lg px-3 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-brand disabled:opacity-50 disabled:pointer-events-none hover:bg-warm-hover" disabled={busy} onClick={() => setConfirming(false)}>
                                 Cancel
                             </button>
-                            <button className="btn btn-error btn-sm" disabled={busy} onClick={confirmDelete}>
+                            <button className="inline-flex h-8 items-center justify-center gap-2 rounded-lg px-3 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-brand disabled:opacity-50 disabled:pointer-events-none bg-red-600 text-white hover:bg-red-700" disabled={busy} onClick={confirmDelete}>
                                 {busy ? "Deleting…" : "Delete"}
                             </button>
                         </div>
@@ -77,13 +77,13 @@ const ImageCard: React.FC<ImageCardProps> = ({ image, onDelete }) => {
                 ) : (
                     <div className="mt-4 flex items-center justify-between">
                         <button
-                            className="btn btn-ghost btn-sm text-error"
+                            className="inline-flex h-8 items-center justify-center gap-2 rounded-lg px-3 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-brand disabled:opacity-50 disabled:pointer-events-none hover:bg-warm-hover text-red-600"
                             onClick={() => setConfirming(true)}
                             aria-label="Delete image"
                         >
                             <Trash2 size={16} />
                         </button>
-                        <Link href={`/social-share?img=${image.id}`} className="btn btn-neutral btn-sm gap-2">
+                        <Link href={`/social-share?img=${image.id}`} className="inline-flex h-8 items-center justify-center gap-2 rounded-lg px-3 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-brand disabled:opacity-50 disabled:pointer-events-none bg-ink text-white hover:bg-ink-hover gap-2">
                             <Sparkles size={16} /> Open in Studio
                         </Link>
                     </div>

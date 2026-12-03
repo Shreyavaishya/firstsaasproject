@@ -12,7 +12,7 @@ export default function AppLayout({children}:{children:ReactNode}) {
  const {openUserProfile} = useClerk()
  const {user,isLoaded} = useUser()
  const avatarSrc = user ? `data:image/svg+xml;charset=utf-8,${encodeURIComponent(palletface(user.id, { style: "geometric-tile", px: 80, name: user.firstName || "P" }))}` : undefined
- return <div data-theme="light" data-pixora-appearance="light" className="min-h-screen bg-canvas text-ink md:flex" style={{colorScheme:"light"}}>
+ return <div data-pixora-appearance="light" className="min-h-screen bg-canvas text-ink md:flex" style={{colorScheme:"light"}}>
   <aside className="flex shrink-0 flex-col gap-5 border-b border-line bg-warm-surface p-4 md:sticky md:top-0 md:h-dvh md:w-60 md:border-b-0 md:border-r">
    <Link href="/home" className="flex items-center gap-2.5 px-2 py-2 text-xl font-semibold tracking-tight"><span className="grid h-8 w-8 place-items-center rounded-lg bg-brand text-white"><Layers size={18}/></span>Pixora</Link>
    <nav aria-label="Workspace" className="flex gap-1 overflow-x-auto md:flex-col">

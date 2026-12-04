@@ -3,7 +3,7 @@ import { v2 as cloudinary } from "cloudinary";
 import { auth } from "@clerk/nextjs/server";
 import { getPrisma } from "@/lib/db";
 import { LIMITS } from "@/lib/limits";
-import { getUsage, blockReason, recordExport } from "@/lib/usage";
+import { getUsage, blockReason, recordExport, withUploadLock } from "@/lib/usage";
 
 cloudinary.config({
     cloud_name: process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME,
@@ -25,10 +25,14 @@ export async function POST(req: NextRequest) {
             return NextResponse.json({ error: "Invalid upload" }, { status: 400 });
         }
 
-        const reject = async (message: string, status: number) => {
-            await cloudinary.uploader.destroy(publicId, { resource_type: "image" });
-            return NextResponse.json({ error: message }, { status });
-        };
+        // Rejected assets are left for the existing orphan cleanup job.
+        // Never destroy a client-supplied public ID during registration.
+        const reject = (message: string, status: number) =>
+            NextResponse.json({ error: message }, { status });
+
+        const prisma = getPrisma();
+        const existing = await prisma.image.findFirst({ where: { publicId, userId } });
+        if (existing) return NextResponse.json(existing);
 
         const asset = await cloudinary.api.resource(publicId, { resource_type: "image" });
 
@@ -39,32 +43,29 @@ export async function POST(req: NextRequest) {
             return reject("Image is larger than 25 megapixels", 413);
         }
 
-        const prisma = getPrisma();
-
-        // Plan limits (a signature can be reused, so this check is the real gate)
-        const usage = await getUsage(prisma, userId);
-        const reason = blockReason(usage, asset.bytes);
-        if (reason) {
-            return reject(reason, 403);
-        }
-
         const safeTitle = (typeof title === "string" && title.trim() ? title.trim() : "Untitled").slice(0, 100);
 
-        const [image] = await prisma.$transaction([
-            prisma.image.create({
-                data: {
-                    userId,
-                    title: safeTitle,
-                    publicId,
-                    originalSize: Math.round(asset.bytes),
-                    width: Math.round(asset.width),
-                    height: Math.round(asset.height),
-                },
-            }),
-            recordExport(prisma, userId),
-        ]);
+        return await withUploadLock(prisma, userId, async (tx, now) => {
+            const existing = await tx.image.findFirst({ where: { publicId, userId } });
+            if (existing) return NextResponse.json(existing);
 
-        return NextResponse.json(image);
+            const usage = await getUsage(tx, userId, now);
+            const reason = blockReason(usage, asset.bytes);
+            if (reason) return reject(reason, 403);
+
+            const image = await tx.image.create({
+                    data: {
+                        userId,
+                        title: safeTitle,
+                        publicId,
+                        originalSize: Math.round(asset.bytes),
+                        width: Math.round(asset.width),
+                        height: Math.round(asset.height),
+                    },
+                });
+            await recordExport(tx, userId, now);
+            return NextResponse.json(image);
+        });
     } catch (error) {
         console.log("Save image failed", error);
         return NextResponse.json({ error: "Could not save image" }, { status: 500 });

@@ -1,3 +1,4 @@
+
 generator client {
   provider = "prisma-client-js"
 }
@@ -11,7 +12,7 @@ model Video {
   userId         String
   title          String
   description    String?
-  publicId       String
+  publicId       String   @unique
   originalSize   Int
   compressedSize Int
   duration       Float
@@ -25,7 +26,7 @@ model Image {
   id           String   @id @default(cuid())
   userId       String
   title        String
-  publicId     String
+  publicId     String   @unique
   originalSize Int
   width        Int
   height       Int
@@ -34,7 +35,6 @@ model Image {
 
   @@index([userId, createdAt])
 }
-
 
 model Usage {
   id      String @id @default(cuid())

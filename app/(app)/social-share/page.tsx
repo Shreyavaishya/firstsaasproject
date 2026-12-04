@@ -1,10 +1,11 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
-import { CldImage, getCldImageUrl } from "next-cloudinary";
-import { uploadToCloudinary, SignData } from "@/lib/cloudinaryUpload";
-import { makeZip } from "@/lib/zip";
+import dynamic from "next/dynamic";
+import type { SignData } from "@/lib/cloudinaryUpload";
 import { Upload, Download } from "lucide-react";
+
+const CldImage = dynamic(() => import("next-cloudinary").then((mod) => mod.CldImage), { ssr: false });
 
 const socialFormats = {
   "Instagram Square (1:1)": {
@@ -115,6 +116,7 @@ export default function SocialShare() {
       const sign: SignData = await signRes.json();
 
       // 2. Upload straight to Cloudinary, with progress
+      const { uploadToCloudinary } = await import("@/lib/cloudinaryUpload");
       const uploaded = await uploadToCloudinary(file, sign, setProgress);
 
       // 3. Save it to the user's library
@@ -146,6 +148,7 @@ export default function SocialShare() {
     if (!uploadedImage) return;
     setIsDownloading(true);
     try {
+      const { getCldImageUrl } = await import("next-cloudinary");
       const f = socialFormats[selectedFormat];
       const url = getCldImageUrl({
         src: uploadedImage,
@@ -181,6 +184,10 @@ export default function SocialShare() {
     setIsZipping(true);
     setErrorMsg(null);
     try {
+      const [{ getCldImageUrl }, { makeZip }] = await Promise.all([
+        import("next-cloudinary"),
+        import("@/lib/zip"),
+      ]);
       const files = await Promise.all(
         (Object.keys(socialFormats) as SocialFormat[]).map(async (name) => {
           const f = socialFormats[name];

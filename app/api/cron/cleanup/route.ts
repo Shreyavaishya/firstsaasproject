@@ -66,8 +66,36 @@ export async function GET(req: NextRequest) {
     const force = req.nextUrl.searchParams.get("force") === "1";
     const report: Record<string, unknown> = {};
 
-    try {
-        for (const kind of ["video", "image"] as Kind[]) {
+try {
+    // Clean up expired rate-limit counters.
+    const prisma = getPrisma();
+    const now = new Date();
+
+    if (dryRun) {
+        const expired = await prisma.rateLimit.count({
+            where: {
+                expiresAt: { lte: now },
+            },
+        });
+
+        report.rateLimits = {
+            expired,
+            deleted: 0,
+            wouldDelete: expired,
+        };
+    } else {
+        const result = await prisma.rateLimit.deleteMany({
+            where: {
+                expiresAt: { lte: now },
+            },
+        });
+
+        report.rateLimits = {
+            deleted: result.count,
+        };
+    }
+
+    for (const kind of ["video", "image"] as Kind[]) {
             const ids = await listOldUploads(kind);
             const allOrphans = await findOrphans(kind, ids);
 

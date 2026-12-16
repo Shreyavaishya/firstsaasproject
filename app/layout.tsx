@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <ClerkProvider prefetchUI={false} appearance={{
+    <ClerkProvider prefetchUI={true} appearance={{
       variables: {
         colorPrimary: '#c2410c', colorBackground: '#faf8f5',
         colorForeground: '#18181b', colorMuted: '#f0ede7',
